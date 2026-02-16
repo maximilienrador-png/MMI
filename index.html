@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>MMI</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app">
+  <!-- Écran d'accueil (centré) -->
+  <div id="home-screen" class="screen active">
+    <header style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+      <img src="https://i.postimg.cc/vZtCXqcc/MMI.png" alt="Logo MMI" style="height: 50px; width: 50px; border-radius: 50%; object-fit: contain; background-color: #f0f0f0;">
+      <h1>Mpanabe Manova Ifotony (MMI)</h1>
+    </header>
+    <p>Connectez-vous en tant que :</p>
+    <div class="home-buttons">
+      <button class="btn role-btn" data-role="coord">Coordinateur régional</button>
+      <button class="btn role-btn" data-role="admin">Administrateur national</button>
+      <button class="btn role-btn" data-role="finance">Équipe finance</button>
+    </div>
+
+    <div class="inscription-toggle">
+      <button id="show-inscription-btn" class="btn">Inscription en ligne</button>
+    </div>
+
+    <!-- Formulaire avec tous les champs + photo -->
+    <div id="inscription-form-container" style="display: none;">
+      <h2>Inscription en ligne</h2>
+      <form id="registration-form-home">
+        <input type="text" placeholder="Nom" required>
+        <input type="text" placeholder="Prénom" required>
+        <input type="email" placeholder="Email" required>
+        <input type="tel" placeholder="Téléphone" required>
+        <input type="tel" placeholder="WhatsApp">
+        <select id="fonction-select" required>
+          <option value="">Fonction</option>
+          <option value="PA">PA</option>
+          <option value="PE">PE</option>
+        </select>
+        <input type="text" placeholder="Établissement" required>
+        <input type="text" placeholder="ZAP" required>
+        <input type="text" placeholder="CISCO" required>
+        <input type="text" placeholder="DREN" required>
+        <select id="region-select-home" required>
+          <option value="">Choisissez votre région</option>
+        </select>
+
+        <div class="form-group">
+          <label for="photo-upload">Photo d'identité (facultatif)</label>
+          <input type="file" id="photo-upload" accept="image/*">
+        </div>
+
+        <label>
+          <input type="checkbox" required> J'accepte les conditions
+        </label>
+        <button type="submit" class="btn">S'inscrire</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interface Coordinateur -->
+  <div id="coord-screen" class="screen">
+    <header style="display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="https://i.postimg.cc/vZtCXqcc/MMI.png" alt="Logo MMI" style="height: 40px; width: 40px; border-radius: 50%; object-fit: contain; background-color: #f0f0f0;">
+        <h1>Mpanabe Manova Ifotony (MMI)</h1>
+      </div>
+      <button class="btn small home-btn">← Accueil</button>
+    </header>
+    <p class="role-label">Coordinateur - Région <span id="region-name">Analamanga</span></p>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="dashboard-coord">Tableau de bord</button>
+    </div>
+    <div id="dashboard-coord" class="tab-content active">
+      <section class="stats">
+        <div class="card">
+          <h3>Membres dans ma région</h3>
+          <p class="number" id="coord-count">0</p>
+        </div>
+      </section>
+
+      <section class="my-fee">
+        <div class="card">
+          <h3>Ma cotisation</h3>
+          <p class="number" id="coord-my-fee-status">Payé</p>
+          <button id="pay-my-fee-btn" class="btn small" style="display: none;">Payer ma cotisation</button>
+        </div>
+      </section>
+
+      <section class="member-list">
+        <h2>Membres de ma région</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Téléphone</th>
+              <th>Fonction</th>
+              <th>Établissement</th>
+              <th>Statut</th>
+              <th>Paiement</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="coord-members"></tbody>
+        </table>
+      </section>
+      <button class="btn email-all">Envoyer un email à tous</button>
+    </div>
+  </div>
+
+  <!-- Interface Administrateur -->
+  <div id="admin-screen" class="screen">
+    <header style="display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="https://i.postimg.cc/vZtCXqcc/MMI.png" alt="Logo MMI" style="height: 40px; width: 40px; border-radius: 50%; object-fit: contain; background-color: #f0f0f0;">
+        <h1>Mpanabe Manova Ifotony (MMI)</h1>
+      </div>
+      <button class="btn small home-btn">← Accueil</button>
+    </header>
+    <p class="role-label">Administrateur national</p>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="dashboard-admin">Tableau de bord</button>
+    </div>
+    <div id="dashboard-admin" class="tab-content active">
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" data-admin-tab="dashboard">Dashboard</button>
+        <button class="admin-tab-btn" data-admin-tab="members">Membres</button>
+        <button class="admin-tab-btn" data-admin-tab="regions">Régions</button>
+        <button class="admin-tab-btn" data-admin-tab="coords">Coordinateurs</button>
+        <button class="admin-tab-btn" data-admin-tab="accounts">Comptes</button>
+        <button class="admin-tab-btn" data-admin-tab="settings">Paramètres</button>
+        <button class="admin-tab-btn" data-admin-tab="tickets">Tickets</button>
+      </div>
+
+      <div id="admin-dashboard" class="admin-tab-content active">
+        <h2>Tableau de bord administrateur</h2>
+        <div class="dashboard-stats">
+          <div class="card"><h3>Total membres</h3><p class="number" id="admin-total-membres">0</p></div>
+          <div class="card"><h3>Coordinateurs</h3><p class="number" id="admin-total-coords">0</p></div>
+          <div class="card"><h3>Équipe finance</h3><p class="number" id="admin-total-finance">0</p></div>
+          <div class="card"><h3>Paiements en attente</h3><p class="number" id="admin-paiements-attente">0</p></div>
+          <div class="card"><h3>Montant total encaissé</h3><p class="number" id="admin-montant-encaisse">0 Ar</p></div>
+          <div class="card"><h3>Recette prévisionnelle</h3><p class="number" id="admin-recette-previsionnelle">0 Ar</p></div>
+        </div>
+        <div class="chart-placeholder">
+          <p>Évolution des inscriptions (simulation)</p>
+          <div class="bar-chart">
+            <div style="height: 60px; width: 40px; background: #0077b6;"></div>
+            <div style="height: 80px; width: 40px; background: #0077b6;"></div>
+            <div style="height: 45px; width: 40px; background: #0077b6;"></div>
+            <div style="height: 70px; width: 40px; background: #0077b6;"></div>
+            <div style="height: 90px; width: 40px; background: #0077b6;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="admin-members" class="admin-tab-content">
+        <h2>Tous les membres</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Tél</th>
+              <th>WhatsApp</th>
+              <th>Fonction</th>
+              <th>Établissement</th>
+              <th>ZAP</th>
+              <th>CISCO</th>
+              <th>DREN</th>
+              <th>Région</th>
+              <th>Rôle</th>
+              <th>Statut</th>
+              <th>Paiement</th>
+              <th>Date paie</th>
+              <th>Mode</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-members-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="admin-regions" class="admin-tab-content">
+        <h2>Régions</h2>
+        <ul id="regions-list" class="list"></ul>
+        <button class="btn small" id="add-region">+ Ajouter une région</button>
+      </div>
+
+      <div id="admin-coords" class="admin-tab-content">
+        <h2>Coordinateurs</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Email</th>
+              <th>Région</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="coords-tbody"></tbody>
+        </table>
+        <button class="btn small" id="assign-coord">+ Assigner un coordinateur</button>
+      </div>
+
+      <div id="admin-accounts" class="admin-tab-content">
+        <h2>Gestion des comptes (Coordinateurs & Finance)</h2>
+        <div class="account-form">
+          <h3>Créer un nouveau compte</h3>
+          <form id="create-account-form">
+            <input type="text" placeholder="Nom" id="account-nom" required>
+            <input type="text" placeholder="Prénom" id="account-prenom" required>
+            <input type="email" placeholder="Email" id="account-email" required>
+            <input type="tel" placeholder="Téléphone" id="account-tel">
+            <input type="password" placeholder="Mot de passe" id="account-password" required>
+            <select id="account-region" required>
+              <option value="">Région (pour coordinateur)</option>
+            </select>
+            <select id="account-role" required>
+              <option value="coordinateur">Coordinateur</option>
+              <option value="finance">Équipe finance</option>
+            </select>
+            <button type="submit" class="btn small">Créer le compte</button>
+          </form>
+        </div>
+        <div class="account-list">
+          <h3>Comptes existants</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Email</th>
+                <th>Rôle</th>
+                <th>Région</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="admin-settings" class="admin-tab-content">
+        <h2>Gestion des mots de passe</h2>
+        <div class="settings-form">
+          <h3>Modifier le mot de passe d'un coordinateur ou d'un membre de l'équipe finance</h3>
+          <form id="password-reset-form">
+            <select id="user-select" required>
+              <option value="">Sélectionnez un utilisateur</option>
+            </select>
+            <input type="password" placeholder="Nouveau mot de passe" id="new-password" required>
+            <button type="submit" class="btn small">Changer le mot de passe</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="admin-tickets" class="admin-tab-content">
+        <h2>Suivi des tickets de paiement</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Membre</th>
+              <th>Email</th>
+              <th>Région</th>
+              <th>Montant</th>
+              <th>Date paiement</th>
+              <th>Mode</th>
+              <th>Ticket</th>
+            </tr>
+          </thead>
+          <tbody id="admin-tickets-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interface Équipe Finance -->
+  <div id="finance-screen" class="screen">
+    <header style="display: flex; align-items: center; justify-content: space-between;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img src="https://i.postimg.cc/vZtCXqcc/MMI.png" alt="Logo MMI" style="height: 40px; width: 40px; border-radius: 50%; object-fit: contain; background-color: #f0f0f0;">
+        <h1>Mpanabe Manova Ifotony (MMI)</h1>
+      </div>
+      <button class="btn small home-btn">← Accueil</button>
+    </header>
+    <p class="role-label">Équipe finance - Suivi des cotisations</p>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="finance-dashboard">Tableau de bord</button>
+      <button class="tab-btn" data-tab="finance-tickets">Tickets</button>
+    </div>
+    <div id="finance-dashboard" class="tab-content active">
+      <section class="finance-stats">
+        <div class="card"><h3>Total membres</h3><p class="number" id="total-membres">0</p></div>
+        <div class="card"><h3>Cotisations payées</h3><p class="number" id="payes-count">0</p></div>
+        <div class="card"><h3>En attente</h3><p class="number" id="en-attente-count">0</p></div>
+        <div class="card"><h3>Montant encaissé</h3><p class="number" id="montant-encaisse">0 Ar</p></div>
+        <div class="card"><h3>Recette prévisionnelle</h3><p class="number" id="recette-previsionnelle">0 Ar</p></div>
+      </section>
+      <div class="filters">
+        <div class="filter-section"><label for="finance-region-filter">Région :</label><select id="finance-region-filter"><option value="all">Toutes les régions</option></select></div>
+        <div class="filter-section"><label for="finance-statut-filter">Statut :</label><select id="finance-statut-filter"><option value="all">Tous</option><option value="Payé">Payé</option><option value="En attente">En attente</option></select></div>
+      </div>
+      <section class="payment-list">
+        <h2>Suivi détaillé des cotisations</h2>
+        <table>
+          <thead><tr><th>Membre</th><th>Email</th><th>Région</th><th>Montant</th><th>Statut</th><th>Date paiement</th><th>Mode</th><th>Actions</th></tr></thead>
+          <tbody id="finance-payments-tbody"></tbody>
+        </table>
+      </section>
+    </div>
+    <div id="finance-tickets" class="tab-content">
+      <h2>Suivi des tickets de paiement</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Membre</th>
+            <th>Email</th>
+            <th>Région</th>
+            <th>Montant</th>
+            <th>Date paiement</th>
+            <th>Mode</th>
+            <th>Ticket</th>
+          </tr>
+        </thead>
+        <tbody id="finance-tickets-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

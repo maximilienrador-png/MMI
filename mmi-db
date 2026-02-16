@@ -1,0 +1,23 @@
+CREATE TABLE users (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  nom VARCHAR(255) NOT NULL,
+  prenom VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  tel VARCHAR(20),
+  whatsapp VARCHAR(20),
+  fonction VARCHAR(10),
+  etablissement VARCHAR(255),
+  zap VARCHAR(50),
+  cisco VARCHAR(50),
+  dren VARCHAR(50),
+  region_id INT,
+  role VARCHAR(20) DEFAULT 'membre',
+  statut VARCHAR(20) DEFAULT 'Actif',
+  paiement VARCHAR(20) DEFAULT 'En attente',
+  date_paiement DATE,
+  mode_paiement VARCHAR(50),
+  password VARCHAR(255) NOT NULL,
+  photo VARCHAR(255),
+  expiration DATE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
